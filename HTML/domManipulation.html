@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="div1" onclick="onclickdiv()">I am a div</div>
+    <div id="result">You will see event here</div>
+    <div id="result1">1</div>
+
+
+    <script>
+        const div1 = document.getElementById('div1');
+        const result = document.getElementById('result');
+
+        // console.log("Hello world");
+        div1.style.border = '1px solid black';
+        div1.style.display = 'inline-block';
+        div1.style.padding = '10px';
+        div1.style.cursor = 'pointer';
+
+        div1.addEventListener('click', () => {
+            console.log("clicked");
+            result.innerText ="Clicked";
+            
+        });
+
+        div1.addEventListener('mouseenter', () =>{
+            console.log("hovered");
+            result.innerText = "Mouse entered";
+            
+        })
+
+        div1.addEventListener("mouseleave", ()=>{
+            console.log("mouse leaved");
+            result.innerText= "Mouse leaved";
+
+        })
+
+        // div1.addEventListener('mouseenter',() =>{
+        //     console.log("Mouse entered");
+            
+        // })
+        function onclickdiv() {
+            console.log('Div clicked');
+            
+        }
+
+        // const result1 = document.getElementById('result1');
+        // let count = 1;
+        // setInterval(() => {
+        //     result.innerText = count++;
+        // }, 500);
+
+        // console.log(b);
+        // var a=10;
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/Html_Llm/styles.css">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <body>
+        <div class="container">
+            <h1>AI chatbot</h1>
+            <input type="text" placeholder="Ask me anything..." id="prompt">
+            <button onclick="getData()">Get AI Response</button>
+            <div id="output" class="output">Your answer will appear here..</div>
+        </div>
+
+        <script>
+            const promptElem = document.getElementById('prompt');
+            const outputElem = document.getElementById('output');
+
+            async function getData() {
+                const userInput = promptElem.value.trim();
+
+                if (!userInput) {
+                    outputElem.innerHTML = '<p style="color: red;">Please enter a prompt.</p>';
+                    return;
+                }
+
+                outputElem.innerHTML = '<p>Generating code, please wait...</p>'; // Loading indicator
+
+                try {
+                    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer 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'
+                        },
+                        body: JSON.stringify({
+                            model: "llama-3.3-70b-versatile",
+                            messages: [
+                                { role: "assistant", content: 'You are an AI assistant. Provide code examples directly when requested.' },
+                                { role: "user", content: userInput }
+                            ]
+                        })
+                    });
+
+                    const data = await response.json();
+                    const aiResponse = data.choices?.[0]?.message?.content || 'No response from AI';
+
+                    // Render AI response with better code block support
+                    outputElem.innerHTML = formatResponse(aiResponse);
+                } catch (error) {
+                    console.error(error.message);
+                    outputElem.innerHTML = `<p style="color: red;">Failed to fetch AI response: ${error.message}</p>`;
+                }
+            }
+
+            // Function to format AI response with code highlighting
+            function formatResponse(response) {
+                return response
+                    .replace(/```(html|css|javascript|js)/g, '<pre><code class="language-$1">')
+                    .replace(/```/g, '</code></pre>')
+                    .replace(/### (.*?)(\n|$)/g, '<h3>$1</h3>')
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                    .replace(/\n/g, '<br>');
+            }
+
+
+        </script>
+    </body>
+
+</body>
+
+</html>

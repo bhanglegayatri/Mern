@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Enter num1: <input id="num1" type="number"> <br>
+    Enter num2: <input id="num2" type="number"> <br>
+    <button onclick="sum()">Add</button> <br>
+    <div id="total"></div>
+
+    <script>
+        // document is a reference to a whole html doc
+        const num1Element = document.getElementById("num1");
+        const num2Element = document.getElementById("num2");
+        const resultElement = document.getElementById("total");
+
+        function sum() {
+            const total = parseInt(num1Element.value) + parseInt(num2Element.value)
+            resultElement.innerText = total;
+        }
+    </script>
+</body>
+</html>

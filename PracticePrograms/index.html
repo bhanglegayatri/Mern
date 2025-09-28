@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Github Profile Viewer</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Github Profile Viewer</h1>
+
+        <div class="input-container">
+            <input type="text" id="username" placeholder="Enter github username">
+            <button onclick="getGithubProfile()">Search</button>
+        </div>
+
+        <div id="profile-container"></div>
+
+        <div class="error hidden" id="error-message"></div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

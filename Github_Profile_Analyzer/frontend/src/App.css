@@ -1,0 +1,41 @@
+.container {
+  text-align: center;
+  margin: 50px auto;
+  max-width: 500px;
+}
+
+.input-container {
+  margin: 20px 0;
+}
+
+input {
+  padding: 8px;
+  width: 250px;
+  margin-right: 10px;
+}
+
+button {
+  padding: 8px 15px;
+  background-color: blue;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.profile-container {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  display: inline-block;
+  text-align: left;
+}
+
+.profile-img {
+  width: 100px;
+  border-radius: 50%;
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Rain Simulator</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;         
+            background: #222;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .number {
+            position: absolute;
+            font-size: 24px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        #toggleButton {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            font-size: 18px;
+            color: white;
+            background: #4caf50;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        #toggleButton:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+
+<button id="toggleButton">Start Simulation</button>
+
+<script>
+    let isRaining = false;
+    let intervalId = null; 
+
+    // Function to create a number
+    function createNumber() {
+        const number = document.createElement('div');
+        number.classList.add('number');
+
+        // Random number and styling
+        number.innerText = Math.floor(Math.random() * 99) + 1;
+        number.style.left = `${Math.random() * window.innerWidth}px`;
+        number.style.animationDuration = `${Math.random() * 3 + 2}s`;
+
+        // Random colors and font sizes
+        number.style.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        number.style.fontSize = `${Math.random() * 30 + 15}px`;
+
+        document.body.appendChild(number);
+
+        // Remove the number after it goes out of the viewport
+        setTimeout(() => {
+            number.remove();
+        }, 5000);
+    }
+
+    // Function to clear all existing numbers
+    function clearAllNumbers() {
+        const numbers = document.querySelectorAll('.number');   // Select all existing numbers
+        numbers.forEach(num => num.remove());                  // Remove all existing numbers
+    }
+
+    // Toggle button functionality
+    document.getElementById('toggleButton').addEventListener('click', () => {
+        if (isRaining) {
+            // Stop the simulation
+            clearInterval(intervalId);     // Stop generating new numbers
+            intervalId = null;             // Reset the interval variable
+            isRaining = false;
+            document.getElementById('toggleButton').innerText = 'Start Simulation';
+
+            // Clear all existing numbers immediately
+            clearAllNumbers();
+
+        } else {
+            // Check and clear existing interval before creating a new one
+            if (intervalId) {
+                clearInterval(intervalId);
+            }
+
+            intervalId = setInterval(createNumber, 200);  // Start simulation
+            isRaining = true;
+            document.getElementById('toggleButton').innerText = 'Stop Simulation';
+        }
+    });
+
+</script>
+
+</body>
+</html>
